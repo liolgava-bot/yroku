@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Класи та об'єкти</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Інтерактивний тест з інформатики «Класи та об'єкти в програмуванні» (ООП, Python). Учень проходить 12 завдань і отримує оцінку за 12-бальною шкалою з розбором відповідей. Є коротка пам'ятка для повторення.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* один стовпець: пам'ятка, картки завдань, результат; зверху смуга з 12 клітинок */
+:root{--bg:#eef2f8;--card:#fff;--fg:#172238;--mut:#5a6780;--line:#d3dbe9;--acc:#2756c5;--accfg:#fff;--soft:#e7eefc;--ok:#13734a;--okbg:#e2f4ea;--no:#b3352f;--nobg:#fbe9e8;--code:#f3f5fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1522;--card:#182134;--fg:#e7ecf7;--mut:#9daac4;--line:#2d3a54;--acc:#86a9ff;--accfg:#0d1730;--soft:#22304f;--ok:#62d29b;--okbg:#14352a;--no:#ff9088;--nobg:#3d2024;--code:#101828;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1522;--card:#182134;--fg:#e7ecf7;--mut:#9daac4;--line:#2d3a54;--acc:#86a9ff;--accfg:#0d1730;--soft:#22304f;--ok:#62d29b;--okbg:#14352a;--no:#ff9088;--nobg:#3d2024;--code:#101828;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Manrope,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}.mut{color:var(--mut)}
+.card,fieldset,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0;min-width:0}
+summary{cursor:pointer;font-weight:800}
+details ul{padding-left:20px;margin:10px 0}
+pre,code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;margin:10px 0}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#bar a{display:block;text-align:center;font:700 12px "JetBrains Mono",monospace;padding:5px 0;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--mut);text-decoration:none}
+#bar a.done{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+#bar a.ok{background:var(--ok);border-color:var(--ok);color:var(--card)}
+#bar a.no{background:var(--no);border-color:var(--no);color:var(--card)}
+fieldset{scroll-margin-top:70px}
+legend{float:left;width:100%;font-weight:800;padding:0;margin-bottom:12px}
+legend+*{clear:both}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-top:8px;cursor:pointer}
+label.opt:has(input:checked){background:var(--soft);border-color:var(--acc)}
+label.opt input{margin-top:5px;accent-color:var(--acc)}
+label.opt span{min-width:0;overflow-wrap:anywhere}
+.match{display:grid;grid-template-columns:1fr minmax(0,70px);gap:8px;align-items:center;margin-top:8px}
+input[type=text],select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%;width:100%}
+.defs{list-style:decimal;padding-left:22px;margin:0 0 12px}
+.sub{margin-top:12px;font-weight:600}
+button{font:800 1rem Manrope,system-ui,sans-serif;background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:14px 22px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+#res{text-align:center;scroll-margin-top:70px}
+#score{font:800 4rem/1 Manrope,sans-serif;color:var(--acc);margin:8px 0}
+.hero{background:linear-gradient(135deg,#2440a8,#6a35b8);color:#fff;border-radius:16px;padding:20px}
+.hero .mut{color:#e4e6ff}.hero svg{display:block;width:100%;height:auto;margin-top:12px}
+fieldset{border-top:7px solid var(--c)}
+fieldset:nth-of-type(5n+1),#bar a:nth-child(5n+1){--c:#e0524a}
+fieldset:nth-of-type(5n+2),#bar a:nth-child(5n+2){--c:#ee8a22}
+fieldset:nth-of-type(5n+3),#bar a:nth-child(5n+3){--c:#dcae12}
+fieldset:nth-of-type(5n+4),#bar a:nth-child(5n+4){--c:#2f9e62}
+fieldset:nth-of-type(5n),#bar a:nth-child(5n){--c:#3a7bdc}
+#bar a{border-bottom:4px solid var(--c)}
+details{border-left:7px solid #2f9e62}label.card{border-left:7px solid #ee8a22}
+#stars{font-size:2rem;color:#e8a90c;letter-spacing:.15em}
+</style>
+<main>
+<a href="../" style="color:var(--acc);font-weight:800;text-decoration:none">← Назад до тем 10 класу</a>
+<header class="hero">
+<h1>Класи та об'єкти в програмуванні</h1>
+<p class="mut">Інформатика, урок 9 · 12 завдань · кожне по 1 балу</p>
+<svg viewBox="0 0 440 112" role="img" aria-label="Клас Dog і два об'єкти: Рекс та Альма"><g font-family="monospace" font-weight="700"><rect x="2" y="8" width="130" height="96" rx="10" fill="#fff"/><rect x="2" y="8" width="130" height="30" rx="10" fill="#ffd34d"/><text x="67" y="28" text-anchor="middle" fill="#172238" font-size="15">class Dog</text><g fill="#172238" font-size="13"><text x="16" y="58">name</text><text x="16" y="76">breed</text><text x="16" y="94">age</text></g><path d="M146 56h52m-12-10 12 10-12 10" fill="none" stroke="#ffd34d" stroke-width="5"/><g transform="translate(222 14)"><ellipse cx="14" cy="34" rx="11" ry="22" fill="#5b3a29"/><ellipse cx="66" cy="34" rx="11" ry="22" fill="#5b3a29"/><circle cx="40" cy="38" r="30" fill="#f0a85a"/><circle cx="29" cy="31" r="4" fill="#172238"/><circle cx="51" cy="31" r="4" fill="#172238"/><ellipse cx="40" cy="48" rx="14" ry="10" fill="#fff"/><ellipse cx="40" cy="44" rx="6" ry="4" fill="#172238"/><path d="M34 52q6 6 12 0" fill="none" stroke="#172238" stroke-width="2"/><text x="40" y="88" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Рекс</text></g><g transform="translate(330 14)"><ellipse cx="14" cy="34" rx="11" ry="22" fill="#5b3a29"/><ellipse cx="66" cy="34" rx="11" ry="22" fill="#5b3a29"/><circle cx="40" cy="38" r="30" fill="#e8d2b0"/><circle cx="29" cy="31" r="4" fill="#172238"/><circle cx="51" cy="31" r="4" fill="#172238"/><ellipse cx="40" cy="48" rx="14" ry="10" fill="#fff"/><ellipse cx="40" cy="44" rx="6" ry="4" fill="#172238"/><path d="M34 52q6 6 12 0" fill="none" stroke="#172238" stroke-width="2"/><text x="40" y="88" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Альма</text></g></g></svg>
+</header>
+<details>
+<summary>📘 Повтори перед тестом</summary>
+<ul>
+<li><b>Клас</b> — опис (шаблон), який визначає властивості та дії об'єктів.</li>
+<li><b>Об'єкт</b> — конкретний представник (екземпляр) класу.</li>
+<li><b>Атрибут об'єкта</b> зберігає властивість конкретного об'єкта. <b>Атрибут класу</b> спільний для всіх об'єктів.</li>
+<li><code>__init__</code> — конструктор, виконується автоматично під час створення об'єкта.</li>
+<li><code>self</code> — посилання на поточний об'єкт, передається автоматично.</li>
+<li>Об'єкти взаємодіють, надсилаючи одне одному повідомлення.</li>
+</ul>
+<pre>class Dog:
+    def __init__(self, name, breed, age):
+        self.name = name
+        self.breed = breed
+        self.age = age
+
+my_dog = Dog('Рекс', 'пудель', 5)
+print(my_dog.name)   # Рекс</pre>
+</details>
+<label class="card">✏️ Прізвище та ім'я
+<input type="text" id="who" autocomplete="name"></label>
+<nav id="bar" aria-label="Завдання"></nav>
+<form id="f" novalidate></form>
+<div class="card" id="res" hidden aria-live="polite"></div>
+<p class="mut" id="warn" role="alert"></p>
+<button id="go" type="submit" form="f">Перевірити</button>
+</main>
+<script>
+const book=`<pre>class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+book = Book("Кобзар", "Тарас Шевченко")
+book.title = "Лісова пісня"
+print(book.title)
+print(book.author)</pre>`;
+const Q=[
+{t:'Установіть відповідність між поняттям та його визначенням.',match:[['А. Клас',3],['Б. Об\'єкт',1],['В. Атрибут об\'єкта',4],['Г. Атрибут класу',2]],
+ defs:['Конкретний представник класу','Властивість, спільна для всіх об\'єктів класу','Шаблон, за яким створюються об\'єкти','Змінна, що зберігає властивість конкретного об\'єкта'],why:'Правильно: А–3, Б–1, В–4, Г–2.'},
+{t:'Що таке клас в об\'єктно-орієнтованому програмуванні?',o:['Шаблон (опис), за яким створюються об\'єкти','Окрема змінна програми','Метод обробки даних','Команда для запуску програми'],why:'Клас описує властивості та дії майбутніх об\'єктів.'},
+{t:'Який метод виконується автоматично при створенні об\'єкта класу?',o:['__init__()','start()','create()','main()'],why:'__init__ — конструктор класу.'},
+{t:'Як правильно звернутися до атрибута name об\'єкта student?',o:['student.name','name.student','student -> name','student:name'],why:'Спочатку об\'єкт, потім крапка й атрибут.'},
+{t:'Як традиційно називають перший параметр методу екземпляра класу, через який метод отримує доступ до поточного об\'єкта?',o:['self','object','this','cls'],why:'self — посилання на поточний об\'єкт.'},
+{t:'Проаналізуй код і дай відповідь на обидва запитання.',code:book,parts:[
+ {q:'Які два атрибути мають об\'єкти класу Book?',o:['title і author','Book і book','Кобзар і Тарас Шевченко']},
+ {q:'Що буде виведено на екран?',o:['Лісова пісня, потім Тарас Шевченко','Кобзар, потім Тарас Шевченко','title, потім author']}],why:'Атрибути: title і author. Значення title змінили на «Лісова пісня», а author залишився без змін.'},
+{t:'Який рядок правильно створює об\'єкт класу Dog із прикладу (name, breed, age)?',o:["my_dog = Dog('Альма', 'коллі', 6)","my_dog = class Dog('Альма', 'коллі', 6)","Dog = my_dog('Альма', 'коллі', 6)","my_dog = Dog.__init__"],why:'Щоб створити об\'єкт, викликають клас за назвою та передають значення. self передається автоматично.'},
+{t:'Яким ключовим словом оголошують клас у Python?',o:['class','def','object','new'],why:'class оголошує клас, а def — функцію або метод.'},
+{t:'Що виведе програма?',code:`<pre>class Cat:
+    def __init__(self, age):
+        self.age = age
+
+cat = Cat(3)
+cat.age = cat.age + 1
+print(cat.age)</pre>`,o:['4','3','31','Помилку'],why:'Атрибут об\'єкта можна змінювати: 3 + 1 = 4.'},
+{t:'У вправі з кульками колір обирають так: colors[i % 5]. Якого кольору буде кулька при i = 7?',code:"<pre>colors = ['red', 'orange', 'yellow', 'green', 'blue']</pre>",o:['yellow','orange','green','blue'],why:'7 % 5 = 2, а нумерація в списку починається з 0, тому colors[2] — yellow.'},
+{t:'Впиши пропущене слово, щоб атрибут breed отримав передане значення.',code:`<pre>class Dog:
+    def __init__(self, breed):
+        self.______ = breed</pre>`,text:'breed',why:'Правильний рядок: self.breed = breed.'},
+{t:'Як взаємодіють об\'єкти в об\'єктно-орієнтованій системі?',o:['Надсилають одне одному повідомлення','Копіюють код одне одного','Ніяк не взаємодіють','Перетворюються на змінні'],why:'Повідомлення — це запит на виконання певної операції.'}
+];
+const $=id=>document.getElementById(id),f=$('f'),bar=$('bar'),N=Q.length;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const radios=(name,o)=>mix(o.map((x,i)=>[x,i])).map(([x,i])=>`<label class="opt"><input type="radio" name="${name}" value="${i}"><span>${esc(x)}</span></label>`).join('');
+let checked=false;
+function build(){
+ checked=false;
+ f.innerHTML=Q.map((q,n)=>{
+  let h=q.code||'';
+  if(q.match)h+=`<ol class="defs">${q.defs.map(d=>`<li>${d}</li>`).join('')}</ol>`+q.match.map(([k],i)=>`<label class="match"><span>${k}</span><select name="q${n}_${i}" id="q${n}_${i}"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>`).join('');
+  else if(q.parts)h+=q.parts.map((p,i)=>`<p class="sub">${p.q}</p>`+radios(`q${n}_${i}`,p.o)).join('');
+  else if(q.text)h+=`<input type="text" name="q${n}" id="q${n}" aria-label="Пропущене слово" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  else h+=radios('q'+n,q.o);
+  return `<fieldset id="z${n}"><legend>${n+1}. ${q.t}</legend><div>${h}</div></fieldset>`}).join('<br>');
+ bar.innerHTML=Q.map((_,n)=>`<a href="#z${n}" data-n="${n}">${n+1}</a>`).join('');
+ $('res').hidden=true;$('warn').textContent='';$('go').textContent='Перевірити';asked=false;
+}
+const val=name=>{const e=f.elements[name];return e?e.value.trim():''};
+const keys=(q,n)=>q.match?q.match.map((_,i)=>`q${n}_${i}`):q.parts?q.parts.map((_,i)=>`q${n}_${i}`):['q'+n];
+const answered=(q,n)=>keys(q,n).every(k=>val(k)!=='');
+const right=(q,n)=>q.match?q.match.every(([,a],i)=>val(`q${n}_${i}`)==a):q.parts?q.parts.every((_,i)=>val(`q${n}_${i}`)==='0'):q.text?val('q'+n).toLowerCase()===q.text:val('q'+n)==='0';
+let asked=false;
+f.addEventListener('input',()=>{Q.forEach((q,n)=>bar.children[n].classList.toggle('done',answered(q,n)));asked=false;$('warn').textContent=''});
+bar.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();$('z'+a.dataset.n).scrollIntoView({behavior:'smooth'})}});
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(checked){build();scrollTo(0,0);return}
+ const miss=Q.map((q,n)=>answered(q,n)?0:n+1).filter(Boolean);
+ if(miss.length&&!asked){asked=true;$('warn').textContent='Без відповіді: '+miss.join(', ')+'. Натисни ще раз, щоб перевірити як є.';return}
+ let s=0;
+ Q.forEach((q,n)=>{const ok=right(q,n);s+=ok;
+  bar.children[n].className=ok?'ok':'no';
+  const d=document.createElement('p');d.className='fb '+(ok?'ok':'no');
+  const a=q.o?' Відповідь: '+q.o[0]+'.':'';
+  d.textContent=(ok?'✓ Правильно. ':'✗ Неправильно.'+a+' ')+q.why;
+  $('z'+n).append(d);$('z'+n).querySelectorAll('input,select').forEach(x=>x.disabled=true)});
+ checked=true;
+ const mark=Math.max(1,s),lvl=mark>9?'Високий':mark>6?'Достатній':mark>3?'Середній':'Початковий';
+ const r=$('res');r.hidden=false;
+ r.innerHTML=`<p id="nm"></p><div id="stars">${"★".repeat(Math.ceil(mark/3))}${"☆".repeat(4-Math.ceil(mark/3))}</div><div id="score">${mark}</div><p><b>${lvl} рівень</b></p><p class="mut">Правильних відповідей: ${s} з ${N}. Розбір — під кожним завданням.</p>`;
+ $('nm').textContent=$('who').value.trim()||'Твоя оцінка';
+ $('warn').textContent='';$('go').textContent='Пройти ще раз';
+ r.scrollIntoView({behavior:'smooth'});
+});
+build();
+</script>
+</html>
